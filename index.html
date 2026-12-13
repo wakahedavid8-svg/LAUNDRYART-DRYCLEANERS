@@ -1,0 +1,413 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>LaundryArt Drycleaners</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a garment care-label system. Hero headline beside a laundry tag that tracks a garment through five stages; ruled service list; label-style reviews; order form that writes a ready-to-send pick-up request. */
+:root {
+  --bg: #F2F6F6;
+  --surface: #FFFFFF;
+  --fg: #0F2229;
+  --muted: #4F6670;
+  --line: #CBD8DB;
+  --accent: #0B6E6E;
+  --accent-fg: #FFFFFF;
+  --tag: #F2B632;
+  --tag-fg: #2B2100;
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C171B; --surface: #13242A; --fg: #E8F1F2; --muted: #9DB4BA; --line: #27414A;
+    --accent: #4FC4BF; --accent-fg: #062524; --tag: #F2B632; --tag-fg: #2B2100;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C171B; --surface: #13242A; --fg: #E8F1F2; --muted: #9DB4BA; --line: #27414A;
+  --accent: #4FC4BF; --accent-fg: #062524; --tag: #F2B632; --tag-fg: #2B2100;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-block: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1120px; margin-inline: auto; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.mono { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* nav */
+header.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; flex-wrap: wrap; }
+.brand { font-family: var(--display); font-weight: 800; font-size: 1.35rem; letter-spacing: -0.03em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.brand svg { width: 28px; height: 28px; color: var(--accent); }
+.brand small { font-family: var(--mono); font-weight: 400; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+nav.links { display: flex; gap: 22px; flex-wrap: wrap; font-weight: 500; font-size: 0.95rem; }
+nav.links a { text-decoration: none; color: var(--muted); }
+nav.links a:hover { color: var(--fg); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--accent); color: var(--accent-fg); font: 600 1rem var(--body); padding: 14px 22px; border-radius: 6px; border: 0; text-decoration: none; cursor: pointer; }
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--fg); border: 1.5px solid var(--fg); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; padding-block: 56px 72px; align-items: center; }
+.hero h1 { font-size: clamp(2.6rem, 6.4vw, 5rem); font-weight: 800; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero .lede { font-size: 1.15rem; color: var(--muted); max-width: 46ch; margin-top: 22px; }
+.hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+.rating { display: flex; align-items: center; gap: 14px; margin-top: 34px; flex-wrap: wrap; }
+.rating .score { font-family: var(--display); font-weight: 800; font-size: 2.4rem; line-height: 1; }
+.rating .stars { color: var(--tag); letter-spacing: 3px; font-size: 1.1rem; }
+.rating .src { color: var(--muted); font-size: 0.9rem; }
+
+/* laundry tag */
+.tagcard { position: relative; background: var(--surface); border: 1.5px solid var(--fg); border-radius: 4px 4px 4px 36px; padding: 44px 26px 26px; box-shadow: 8px 8px 0 var(--tag); min-width: 0; }
+.tagcard::before { content: ""; position: absolute; top: 14px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; border: 1.5px solid var(--fg); background: var(--bg); }
+.tagcard h2 { font-size: 1.15rem; font-family: var(--mono); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+.tagcard .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
+.stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.stages li { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: center; padding-block: 11px; border-top: 1px dashed var(--line); }
+.stages li:first-child { border-top: 0; }
+.stages .dot { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--accent); display: grid; place-items: center; font-size: 0.7rem; color: var(--accent-fg); background: var(--accent); }
+.stages li.next .dot { background: transparent; color: var(--accent); }
+.stages li.later .dot { border-color: var(--line); background: transparent; }
+.stages li.later { color: var(--muted); }
+.stages b { font-weight: 600; }
+.stages span.t { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+
+/* sections */
+section { padding-block: 72px; border-top: 1.5px solid var(--fg); }
+.sec-head { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 40px; margin-bottom: 40px; align-items: end; }
+.sec-head h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); font-weight: 700; }
+.sec-head p { color: var(--muted); max-width: 52ch; }
+.sec-head .mono { color: var(--accent); margin-bottom: 12px; display: block; }
+
+/* services */
+.svc { list-style: none; margin: 0; padding: 0; }
+.svc li { display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px; padding-block: 26px; border-top: 1px solid var(--line); align-items: start; }
+.svc li:last-child { border-bottom: 1px solid var(--line); }
+.svc svg { width: 44px; height: 44px; color: var(--accent); }
+.svc h3 { font-size: 1.5rem; font-weight: 700; }
+.svc p { color: var(--muted); }
+.svc .for { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg); margin-top: 8px; display: block; }
+
+/* promise */
+.promise { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1.5px solid var(--fg); border-radius: 4px; background: var(--surface); }
+.promise > div { padding: 28px 26px; border-left: 1px dashed var(--line); min-width: 0; }
+.promise > div:first-child { border-left: 0; }
+.promise h3 { font-size: 1.25rem; margin-bottom: 10px; }
+.promise p { color: var(--muted); font-size: 0.97rem; }
+
+/* reviews */
+.quotes { columns: 3 280px; column-gap: 20px; }
+.quote { break-inside: avoid; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 22px; margin: 0 0 20px; }
+.quote.lead { border: 1.5px solid var(--fg); box-shadow: 6px 6px 0 var(--accent); }
+.quote p { font-size: 1.02rem; }
+.quote.lead p { font-family: var(--display); font-weight: 500; font-size: 1.35rem; line-height: 1.3; letter-spacing: -0.01em; }
+.quote footer { margin-top: 14px; display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 0.88rem; flex-wrap: wrap; }
+.quote footer .stars { color: var(--tag); letter-spacing: 2px; }
+.tally { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+.chip { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px; color: var(--muted); background: var(--surface); }
+.chip b { color: var(--fg); font-weight: 500; }
+.more { color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
+
+/* order */
+.order { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+form { display: grid; gap: 20px; min-width: 0; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend, label.l { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; display: block; padding: 0; }
+.checks { display: flex; flex-wrap: wrap; gap: 8px; }
+.checks input { position: absolute; opacity: 0; pointer-events: none; }
+.checks label { border: 1.5px solid var(--line); background: var(--surface); border-radius: 99px; padding: 8px 16px; font-size: 0.94rem; cursor: pointer; font-weight: 500; }
+.checks input:checked + label { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.checks input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 2px; }
+input[type="text"], input[type="date"], select, textarea { width: 100%; font: 400 1rem var(--body); color: var(--fg); background: var(--surface); border: 1.5px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+textarea { min-height: 84px; resize: vertical; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.row > div { min-width: 0; }
+.out { background: var(--surface); border: 1.5px solid var(--fg); border-radius: 4px 4px 36px 4px; padding: 26px; min-width: 0; }
+.out pre { font-family: var(--mono); font-size: 0.86rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; margin: 14px 0 20px; color: var(--fg); }
+.out .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.status { font-size: 0.9rem; color: var(--accent); min-height: 1.4em; }
+.contact { margin-top: 18px; color: var(--muted); font-size: 0.92rem; }
+.contact a { color: var(--accent); font-weight: 600; }
+
+footer.site { border-top: 1.5px solid var(--fg); padding-block: 36px 48px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: var(--muted); font-size: 0.92rem; }
+footer.site strong { color: var(--fg); font-family: var(--display); font-size: 1.15rem; }
+
+@media (max-width: 880px) {
+  .hero, .sec-head, .order { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .hero { padding-block: 32px 48px; }
+  .svc li { grid-template-columns: 44px minmax(0, 1fr); }
+  .svc li > div:last-child { grid-column: 2; }
+  .promise { grid-template-columns: minmax(0, 1fr); }
+  .promise > div { border-left: 0; border-top: 1px dashed var(--line); }
+  .promise > div:first-child { border-top: 0; }
+  section { padding-block: 52px; }
+}
+@media (max-width: 480px) { .row { grid-template-columns: minmax(0, 1fr); } nav.links { gap: 16px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="LaundryArt Drycleaners home">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M16 4a3 3 0 0 1 3 3c0 1.7-3 2.4-3 4.6M16 11.6 3 22a2 2 0 0 0 1.2 3.6h23.6A2 2 0 0 0 29 22L16 11.6Z"/></svg>
+      <span>LaundryArt <small>Drycleaners</small></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#process">How it works</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#order">Request a pick-up</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <p class="mono" style="color:var(--accent);margin-bottom:18px">Dry cleaning &amp; laundry, Nairobi</p>
+        <h1>Clothes returned <em>fresh</em>, folded, and on time.</h1>
+        <p class="lede">From work shirts and suits to duvets and delicate fabrics, we collect, clean, press, and bring them back. Your care labels get read before anything goes in the machine.</p>
+        <div class="cta">
+          <a class="btn" href="#order">Request a pick-up</a>
+          <a class="btn ghost" href="#reviews">Read what clients say</a>
+        </div>
+        <div class="rating" aria-label="Rated 4.3 out of 5 from 57 Google reviews">
+          <span class="score">4.3</span>
+          <div><div class="stars" aria-hidden="true">★★★★★</div><div class="src">57 Google reviews</div></div>
+        </div>
+      </div>
+
+      <aside class="tagcard" aria-label="How a garment moves through LaundryArt">
+        <h2>Order tag</h2>
+        <p class="sub">Every item is tagged at collection and followed to your door.</p>
+        <ol class="stages">
+          <li><span class="dot">✓</span><b>Collected</b><span class="t">Pick-up</span></li>
+          <li><span class="dot">✓</span><b>Tagged &amp; inspected</b><span class="t">Care label</span></li>
+          <li class="next"><span class="dot"></span><b>Cleaned</b><span class="t">Wash / dry-clean</span></li>
+          <li class="later"><span class="dot"></span><b>Pressed &amp; folded</b><span class="t">Finish</span></li>
+          <li class="later"><span class="dot"></span><b>Delivered</b><span class="t">To you</span></li>
+        </ol>
+      </aside>
+    </div>
+
+    <section id="services">
+      <div class="sec-head">
+        <div><span class="mono">Services</span><h2>What we clean</h2></div>
+        <p>Clients bring us everyday work shirts and once-a-year duvets. Tell us what you have when you request a pick-up and we will confirm how we will handle it.</p>
+      </div>
+      <ul class="svc">
+        <li>
+          <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="22" cy="22" r="17"/><path d="M22 12 12 33h20L22 12Z" opacity=".0"/><circle cx="22" cy="22" r="8"/><path d="M15 33h14" opacity=".0"/></svg>
+          <div><h3>Dry cleaning</h3><span class="for">Suits · dresses · delicate fabrics</span></div>
+          <p>For pieces that should never meet a washing machine. Each garment is checked against its label, cleaned with care, and pressed ready to wear.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 14h32l-3 22a3 3 0 0 1-3 2.6H12A3 3 0 0 1 9 36L6 14Z"/><path d="M13 24c3-2.6 5-2.6 9 0s6 2.6 9 0"/></svg>
+          <div><h3>Everyday laundry</h3><span class="for">Weekly loads · work shirts · uniforms</span></div>
+          <p>Wash, dry, fold, and bag. Set up a regular weekly collection and your laundry stops being a weekend job.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 30c0-9 6-16 16-16h14a4 4 0 0 1 4 4v12H5Z"/><path d="M5 30h34M22 14v8"/></svg>
+          <div><h3>Pressing &amp; ironing</h3><span class="for">Shirts · trousers · formal wear</span></div>
+          <p>Crisp collars and sharp creases for the working week, returned neatly folded or on hangers.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5" y="12" width="34" height="20" rx="4"/><path d="M5 22h34M14 12v20M30 12v20"/></svg>
+          <div><h3>Duvets &amp; bedding</h3><span class="for">Duvets · blankets · curtains</span></div>
+          <p>Bulky items that do not fit your machine. They come back clean and fresh, ready for the bed.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4" y="16" width="26" height="16" rx="2"/><path d="M30 22h6l4 5v5h-10"/><circle cx="13" cy="34" r="3.5"/><circle cx="34" cy="34" r="3.5"/></svg>
+          <div><h3>Pick-up &amp; delivery</h3><span class="for">Homes · offices · corporate accounts</span></div>
+          <p>We come to you. Offices can set up regular collections for staff shirts and uniforms, so nobody needs to carry a bag in.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="process">
+      <div class="sec-head">
+        <div><span class="mono">How it works</span><h2>Three things we keep straight</h2></div>
+        <p>Most of what clients praise comes down to the same three habits.</p>
+      </div>
+      <div class="promise">
+        <div><h3>Careful handling</h3><p>Garments are inspected and tagged on arrival so delicates are treated as delicates. Clients tell us they have never lost a single sock.</p></div>
+        <div><h3>Clear turnaround</h3><p>We agree a return time when we collect. If a fast turnaround is not possible we tell you at the start, not after you call to ask.</p></div>
+        <div><h3>Neat return</h3><p>Items come back clean, pressed, folded, and packaged so you can put them straight into the wardrobe.</p></div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="sec-head">
+        <div><span class="mono">Reviews</span><h2>Said by clients, on Google</h2></div>
+        <p>A 4.3 average across 57 reviews. Here is a sample, in clients' own words.</p>
+      </div>
+      <div class="tally" aria-label="Topics mentioned most in reviews">
+        <span class="chip"><b>Careful handling</b> · 3</span>
+        <span class="chip"><b>Turnaround time</b> · 2</span>
+        <span class="chip"><b>Happy client</b> · 2</span>
+        <span class="chip"><b>Good job</b> · 5</span>
+      </div>
+      <div class="quotes">
+        <figure class="quote lead" style="margin-inline:0">
+          <p>Best dry cleaners in Nairobi! They handled my delicate fabrics with care, and the pick-up service was super convenient.</p>
+          <footer><span>Fidel O.</span><span class="stars" aria-hidden="true">★★★★★</span></footer>
+        </figure>
+        <figure class="quote" style="margin-inline:0">
+          <p>My clothes were handled with great care, cleaned thoroughly and returned fresh and neatly folded. The service was quick and reliable.</p>
+          <footer><span>Cindy R.</span><span class="stars" aria-hidden="true">★★★★★</span></footer>
+        </figure>
+        <figure class="quote" style="margin-inline:0">
+          <p>The service was professional, efficient, and delivered within the agreed timeline. My garments were cleaned well and properly packaged.</p>
+          <footer><span>John B.</span><span class="stars" aria-hidden="true">★★★★★</span></footer>
+        </figure>
+        <figure class="quote" style="margin-inline:0">
+          <p>I used them for my work shirts and they have been reliable. I would recommend them to corporate clients.</p>
+          <footer><span>Emmanuel N.</span><span class="stars" aria-hidden="true">★★★★★</span></footer>
+        </figure>
+        <figure class="quote" style="margin-inline:0">
+          <p>My duvet came back clean and fresh.</p>
+          <footer><span>Rhoda M.</span><span class="stars" aria-hidden="true">★★★★★</span></footer>
+        </figure>
+        <figure class="quote" style="margin-inline:0">
+          <p>Fast, affordable, and reliable service.</p>
+          <footer><span>Ayush M.</span><span class="stars" aria-hidden="true">★★★★★</span></footer>
+        </figure>
+        <figure class="quote" style="margin-inline:0">
+          <p>Thank you for handling my weekly laundry with utmost care. I will recommend you to my colleagues.</p>
+          <footer><span>Natalia K.</span><span class="stars" aria-hidden="true">★★★★★</span></footer>
+        </figure>
+        <figure class="quote" style="margin-inline:0">
+          <p>Amazing service, would recommend. They did not lose a single sock.</p>
+          <footer><span>Jesse K.</span><span class="stars" aria-hidden="true">★★★★★</span></footer>
+        </figure>
+      </div>
+      <p class="more">We read the critical reviews too. When timing cannot be met we now say so when we collect, and we keep you updated if anything changes.</p>
+    </section>
+
+    <section id="order">
+      <div class="sec-head">
+        <div><span class="mono">Request a pick-up</span><h2>Tell us what to collect</h2></div>
+        <p>Fill this in and we write the request for you. Copy it and send it to us. Nothing is submitted from this page.</p>
+      </div>
+      <div class="order">
+        <form id="orderForm" autocomplete="off">
+          <fieldset>
+            <legend>What are we cleaning?</legend>
+            <div class="checks">
+              <span><input type="checkbox" id="s1" value="Dry cleaning" checked><label for="s1">Dry cleaning</label></span>
+              <span><input type="checkbox" id="s2" value="Everyday laundry"><label for="s2">Everyday laundry</label></span>
+              <span><input type="checkbox" id="s3" value="Pressing &amp; ironing"><label for="s3">Pressing &amp; ironing</label></span>
+              <span><input type="checkbox" id="s4" value="Duvets &amp; bedding"><label for="s4">Duvets &amp; bedding</label></span>
+            </div>
+          </fieldset>
+          <div>
+            <label class="l" for="items">Items (rough count is fine)</label>
+            <input type="text" id="items" value="5 work shirts, 1 suit">
+          </div>
+          <div class="row">
+            <div><label class="l" for="area">Pick-up area</label><input type="text" id="area" placeholder="Estate or neighbourhood"></div>
+            <div><label class="l" for="date">Pick-up date</label><input type="date" id="date"></div>
+          </div>
+          <div class="row">
+            <div>
+              <label class="l" for="speed">Turnaround</label>
+              <select id="speed">
+                <option>Standard</option>
+                <option>I need it sooner, please confirm if possible</option>
+                <option>Regular weekly collection</option>
+              </select>
+            </div>
+            <div><label class="l" for="name">Your name</label><input type="text" id="name" placeholder="Name"></div>
+          </div>
+          <div><label class="l" for="notes">Anything we should know?</label><textarea id="notes" placeholder="Stains, delicate fabrics, hangers or folded"></textarea></div>
+        </form>
+
+        <div class="out" aria-live="polite">
+          <span class="mono" style="color:var(--accent)">Your request</span>
+          <pre id="preview"></pre>
+          <div class="actions">
+            <button class="btn" type="button" id="copy">Copy request</button>
+            <span class="status" id="status"></span>
+          </div>
+          <p class="contact" id="contact">Paste the request into a WhatsApp message or SMS to LaundryArt.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div><strong>LaundryArt Drycleaners</strong><br>Dry cleaning, laundry, and pick-up in Nairobi.</div>
+    <div>Rated 4.3 from 57 Google reviews</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  // Add the business number (digits with country code, e.g. "2547XXXXXXXX") to show a tap-to-chat link.
+  var WHATSAPP = "";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("orderForm"), preview = $("preview"), status = $("status");
+  var d = new Date(); d.setDate(d.getDate() + 1);
+  $("date").value = d.toISOString().slice(0, 10);
+  $("date").min = new Date().toISOString().slice(0, 10);
+
+  function build() {
+    var svc = Array.prototype.map.call(form.querySelectorAll('input[type="checkbox"]:checked'), function (c) {
+      return c.nextElementSibling.textContent;
+    }).join(", ") || "To be confirmed";
+    var date = $("date").value;
+    var nice = date ? new Date(date + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) : "To be confirmed";
+    return [
+      "Hello LaundryArt, I would like a pick-up.",
+      "",
+      "Name: " + ($("name").value || "-"),
+      "Service: " + svc,
+      "Items: " + ($("items").value || "-"),
+      "Area: " + ($("area").value || "-"),
+      "Pick-up: " + nice,
+      "Turnaround: " + $("speed").value,
+      "Notes: " + ($("notes").value || "-")
+    ].join("\n");
+  }
+  function render() { preview.textContent = build(); status.textContent = ""; }
+  form.addEventListener("input", render);
+  form.addEventListener("change", render);
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+  render();
+
+  if (WHATSAPP) {
+    var c = $("contact");
+    c.innerHTML = 'Then <a id="wa" target="_blank" rel="noopener">open WhatsApp</a>, or paste it into an SMS to LaundryArt.';
+    var refresh = function () { $("wa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(build()); };
+    refresh(); form.addEventListener("input", refresh); form.addEventListener("change", refresh);
+  }
+
+  $("copy").addEventListener("click", function () {
+    var text = build();
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(preview);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      status.textContent = "Selected. Press copy on your device.";
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { status.textContent = "Copied. Paste it into your message."; }, fallback);
+    } catch (err) { fallback(); }
+  });
+})();
+</script>
+
+</body></html>
